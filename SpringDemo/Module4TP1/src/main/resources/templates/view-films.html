@@ -1,0 +1,44 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<title>Welcome to TP1 Module4</title>
+		<link rel="stylesheet" href="/css/general.css">
+		<link rel="stylesheet" href="/css/demo-table.css">
+		<link rel="icon" href="/images/logoENI.png" sizes="32*32">
+	</head>
+<body>
+ 
+    <header>
+        <h1 id="nav-title"><a href="/">Filmothèque</a></h1>
+        <nav>
+            <ul>
+                <li><a href="/films">Films</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Les Films de l'ENI</h1>
+        <table>
+        	<thead>
+        		<tr>
+        			<th>Genre</th>
+        			<th>Annèe</th>
+        			<th>Titre</th>
+        			<th>Rèalisateur</th>
+        			<th>Action</th>
+        		</tr>
+        	</thead>
+        	<tbody>
+        		<tr data-th-each="item:${films}">
+        			<td data-th-text="${item.genre}"></td>
+        			<td data-th-text="${item.annee}"></td>
+        			<td data-th-text="${item.titre}"></td>
+        			<td data-th-text="${item.realisateur}"></td>
+        			<td><a th:href="@{/films/details(id=${item.id})}">Dètail</a></td>
+        		</tr>
+        	</tbody>
+        </table>
+    </main>
+</body>
+</html>
