@@ -1,13 +1,28 @@
 <!Doctype html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8">
 		<title>Welcome to Spring</title>
+		<link rel="stylesheet" href="/css/general.css">
+		<link rel="stylesheet" href="/css/demo-table.css">
+		<link rel="icon" href="/images/logoENI.png" sizes="32*32">
 	</head>
-	<body>
-		<h1>ENI Tech School</h1>
-		<div>
-			<a href="tutors">Connect Tutors </a>
-		</div>
-	</body>
+<body>
+    <!-- Navbar -->
+    <header>
+        <h1 id="nav-title"><a href="/">Démonstrations Spring Web</a></h1>
+        <nav>
+            <ul>
+                <li><a href="/formateurs">Formateurs</a></li>
+                <li><a href="/formateurs/creer">Création</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="center-main">
+        <section class="center-section">
+            <h1 style="text-align:center">Bienvenue à une formation ENI Ecole</h1>
+            <h2 style="text-align:center">Vous utilisez l'application de démonstration sur Spring Web</h2>
+        </section>
+    </main>
+</body>
 </html>
