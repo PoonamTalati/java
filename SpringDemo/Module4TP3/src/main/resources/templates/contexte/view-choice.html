@@ -1,0 +1,24 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{::title},
+																					contenuPage=~{::main},
+																					ressourceCSS=~{::#ressource})}">
+	<head>
+		
+		<title>Contexte example</title>
+	
+		<th:block id="ressource">
+		<link rel="stylesheet" href="/css/demo-contexte.css">
+		</th:block>
+</head>
+<body>
+	<main>
+		<h1>Contexte of Session - Simulation of login page in Spring</h1>
+		<div class="session-actions">
+			<a href="contexte/session?email=jtrillard@campus-eni.fr">Julien</a>
+			<a href="contexte/session?email=sgobin@campus-eni.fr">Stéphane</a>
+			<a href="contexte/session?email=abaille@campus-eni.fr">Anne-Lise</a>
+			<a href="contexte/cloture" class="btn-logout">Logout</a>
+		</div>
+	</main>
+</body>
+</html>

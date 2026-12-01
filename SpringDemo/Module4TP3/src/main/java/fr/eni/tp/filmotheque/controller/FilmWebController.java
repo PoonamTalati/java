@@ -1,0 +1,60 @@
+package fr.eni.tp.filmotheque.controller;
+
+import java.util.List;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttributes;
+
+import fr.eni.tp.filmotheque.bll.FilmService;
+import fr.eni.tp.filmotheque.bo.Film;
+import fr.eni.tp.filmotheque.bo.Genre;
+
+
+@Controller
+@RequestMapping("/films")
+//Step 1 Create Session Attributes
+@SessionAttributes({ "genreSession", "memberSession" })
+
+public class FilmWebController {
+		private FilmService filmService;
+
+		public FilmWebController(FilmService filmService) {
+			this.filmService = filmService;
+		}
+		@GetMapping
+		public String getListofFilms(Model m)
+		{
+			List<Film> consulterFilms = filmService.consulterFilms();
+			m.addAttribute("films", consulterFilms);
+			return "view-films";			
+		}
+		
+		@GetMapping("/details")
+		public String getFilm(
+				@RequestParam(name="id",required = false,defaultValue = "1")
+				long id, Model model)
+		{
+		
+			Film consulterFilmParId = filmService.consulterFilmParId(id);
+			 model.addAttribute("films", consulterFilmParId);
+			 return "view-films-details";
+		}	
+		
+		// Step 2: Create method to get list of genre in session
+		@ModelAttribute("genreSession")
+		public List<Genre> changeGenreSession() {
+			System.out.println("Loading Session");
+			return filmService.consulterGenres();
+		}
+
+		@GetMapping("/creer")
+		public String creerFilm() {
+			return "view-films-genre-form";
+		}
+
+}
