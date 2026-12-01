@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Déclaration du fragment principal – le layout layout-demo -->
+<html xmlns:th="http://www.thymeleaf.org"
+    data-th-fragment="layout-demo(titrPage,contenuPage,ressourcesSupp)" >
+<head>
+    <meta charset="UTF-8">
+    <title data-th-replace="${titrPage}">Demo Spring Web</title>
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="icon" href="/images/logoENI.png" sizes="32x32">
+
+    <th:block data-th-replace="${ressourcesSupp} ?: ~{}"></th:block>
+</head>
+<body>
+    <!-- Intégration du fragment d'entête -->
+    <div data-th-replace="~{fragments/fragment-header :: frag-header}"></div>
+
+    <main data-th-replace="${contenuPage} ?: ~{}">
+        Content of the page
+    </main>
+
+    <div data-th-replace="~{fragments/fragment-footer :: frag-footer}"></div>
+</body>
