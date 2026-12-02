@@ -1,0 +1,14 @@
+ <header xmlns:th="http://www.thymeleaf.org" data-th-fragment="frag-header">
+ 		<img src="/images/logoFilmotheque.png" height="35px" width="35px"/>
+        <h1 id="nav-title">Filmothèque</h1>
+        <th:block data-th-if="${memberSession!=null && memberSession.id>0}">
+        <span data-th-text="${memberSession.prenom}"></span>
+        </th:block>
+        <nav>
+            <ul>
+                <li><a href="/films">Films</a></li>
+                <li><a href="/films/creer">Creer</a></li>
+                  <li><a href="/contexte">Contextes</a></li>
+            </ul>
+        </nav>
+    </header>

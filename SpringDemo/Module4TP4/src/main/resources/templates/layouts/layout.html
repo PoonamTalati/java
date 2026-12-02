@@ -1,0 +1,18 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org" data-th-fragment="layout-demo(titrePage,contenuPage,ressourceCSS)">
+	<head>
+		<meta charset="UTF-8">
+		<title data-th-replace="${titrePage}">Home page</title>
+		<link rel="stylesheet" href="/css/general.css">
+		<link rel="stylesheet" href="/css/layout.css">
+		<link rel="icon" href="/images/logoFilmotheque.png" sizes="32*32">
+		<th:block data-th-replace="${ressourceCSS} ?: ~{}"></th:block>
+	</head>
+<body>
+  <div data-th-replace="~{fragements/fragement-header :: frag-header}"></div>
+    <main data-th-replace="${contenuPage} ?: ~{}">
+      Content of the page
+    </main>
+     <div data-th-replace="~{fragements/fragement-footer :: frag-footer}"></div>
+</body>
+</html>
