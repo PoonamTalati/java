@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import fr.eni.tp.filmotheque.bll.FilmService;
 import fr.eni.tp.filmotheque.bo.Film;
 import fr.eni.tp.filmotheque.bo.Genre;
+import fr.eni.tp.filmotheque.bo.Membre;
 import fr.eni.tp.filmotheque.bo.Participant;
 
 
@@ -61,9 +62,19 @@ public class FilmWebController {
 		}
 
 		@GetMapping("/creer")
-		public String creerFilm(Model model) {
-			model.addAttribute("film", new Film());
-			return "view-films-genre-form";
+		public String creerFilm(Model model, @ModelAttribute(name = "memberSession") Membre mSession) {
+			if (mSession != null && mSession.getId() > 0 && mSession.isAdmin()) {
+				model.addAttribute("film", new Film());
+				return "view-films-genre-form";
+			} else {
+				return "redirect:/films";
+			}
+
+		}
+
+		@ModelAttribute("memberSession")
+		public Membre chargerMembreSession() {
+			return new Membre();
 		}
 
 		@PostMapping("/creer")
