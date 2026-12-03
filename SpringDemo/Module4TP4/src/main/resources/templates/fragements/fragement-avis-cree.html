@@ -1,0 +1,23 @@
+<!-- Formulaire pour l’ajout d’un cours au formateur -->
+<form xmlns:th="http://www.thymeleaf.org" data-th-fragment="frag-avis-cree" 
+        action="/avis/creer" method="post">
+    <h1 data-th-text="'Ajouter un avis du film : '+ ${titre}"></h1>
+    <input type="hidden" name="idFilm" th:value="${idFilm}" />
+    <ul class="flex-outer">
+
+            <li>
+            <label for="inputNote">Note : </label> 
+            <input type="number" name="note" id="inputNote" required  min="1" max="5"
+       />
+        </li>
+            <li>
+            <label for="inputCommentaire">Commentaire:</label> 
+            <textarea name="commentaire" id="inputCommentaire" required rows="2" cols="2" maxlength="250" minlength="1" placeholder="Commentaire associé (entre 1 et 250 caractères)"></textarea>
+            
+        </li>
+    
+       
+        <li><button type="submit">Enregistrer</button></li>
+    </ul>
+</form>
+

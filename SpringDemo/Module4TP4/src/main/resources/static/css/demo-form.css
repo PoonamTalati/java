@@ -76,7 +76,7 @@ form h1 {
 }
 
 .flex-outer textarea {
-	min-height: 96px;
+	min-height: 50px;
 	resize: vertical;
 	line-height: 1.5;
 }

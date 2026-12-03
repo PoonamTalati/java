@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import fr.eni.tp.filmotheque.bll.FilmService;
 import fr.eni.tp.filmotheque.bo.Film;
 import fr.eni.tp.filmotheque.bo.Genre;
+import fr.eni.tp.filmotheque.bo.Participant;
 
 
 @Controller
@@ -48,13 +50,27 @@ public class FilmWebController {
 		// Step 2: Create method to get list of genre in session
 		@ModelAttribute("genreSession")
 		public List<Genre> changeGenreSession() {
-			System.out.println("Loading Session");
+			// System.out.println("Loading Session");
 			return filmService.consulterGenres();
 		}
 
+		@ModelAttribute("participantsEnSession")
+		public List<Participant> chargerParticipantsList() {
+			System.out.println("Loading Session");
+			return filmService.consulterParticipants();
+		}
+
 		@GetMapping("/creer")
-		public String creerFilm() {
+		public String creerFilm(Model model) {
+			model.addAttribute("film", new Film());
 			return "view-films-genre-form";
+		}
+
+		@PostMapping("/creer")
+		public String creerFilmData(@ModelAttribute("film") Film film, Model model) {
+			filmService.creerFilm(film);
+			model.addAttribute("film", film);
+			return "redirect:/films";
 		}
 
 }

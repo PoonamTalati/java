@@ -1,0 +1,52 @@
+<form xmlns:th="http://www.thymeleaf.org"
+      data-th-fragment="frag-film-cree"
+      data-th-action="@{/films/creer}"
+      data-th-object="${film}"
+      method="post">
+    <h1>Création du Film</h1>
+    <ul class="flex-outer">
+        <li>
+            <label for="genre">Genre : </label>
+            <select id="genre" data-th-field="*{genre}">
+                <option data-th-each="genre : ${genreSession}"
+                        data-th-text="${genre.titre}"
+                        data-th-value="${genre.id}"></option>
+            </select>
+        </li>
+        <li>
+            <label for="annee">Année : </label>
+            <input type="text" id="annee" required data-th-field="*{annee}" />
+        </li>
+        <li>
+            <label for="titre">Titre : </label>
+            <input type="text" id="titre" required data-th-field="*{titre}" />
+        </li>
+        <li>
+            <label for="realisateur">Réalisateur : </label>
+            <select id="realisateur" data-th-field="*{realisateur}">
+                <option data-th-each="realisateur : ${participantsEnSession}"
+                        data-th-text="${' ' + realisateur.prenom + ' ' + realisateur.nom}"
+                        data-th-value="${realisateur.id}"></option>
+            </select>
+        </li>
+        <li>
+            <label for="duree">Durée : </label>
+            <input type="text" id="duree" required data-th-field="*{duree}" />
+        </li>
+        <li>
+            <label for="acteurs">Acteurs : </label>
+            <select id="acteurs" multiple data-th-field="*{acteurs}">
+                <option data-th-each="acteur : ${participantsEnSession}"
+                        data-th-text="${'- ' + acteur.nom + ' ' + acteur.prenom}"
+                        data-th-value="${acteur.id}"></option>
+            </select>
+        </li>
+        <li>
+            <label for="synopsis">Synopsis : </label>
+            <input type="text" id="synopsis" required data-th-field="*{synopsis}" />
+        </li>
+        <li>
+            <button type="submit">Enregistrer</button>
+        </li>
+    </ul>
+</form>

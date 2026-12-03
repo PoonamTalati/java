@@ -29,4 +29,9 @@ public class ContexteServiceBouchon implements ContexteService {
 	public Membre charger(String email) {
 		return lstMembres.stream().filter(item -> item.getPseudo().equals(email)).findAny().orElse(null);
 	}
+
+	@Override
+	public List<Membre> getAllMembre() {
+		return lstMembres;
+	}
 }

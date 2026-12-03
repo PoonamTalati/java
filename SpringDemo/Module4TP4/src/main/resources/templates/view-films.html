@@ -7,7 +7,7 @@
 		<title>List of Films</title>
 	
 		<th:block id="ressource">
-		<link rel="stylesheet" href="/css/demo-table+.css">
+		<link rel="stylesheet" href="/css/demo-table.css">
 		</th:block>
 		
 		
@@ -31,7 +31,10 @@
         			<td data-th-text="${item.annee}"></td>
         			<td data-th-text="${item.titre}"></td>
         			<td data-th-text="${item.realisateur}"></td>
-        			<td><a th:href="@{/films/details(id=${item.id})}">Dètail</a></td>
+        			<td><a th:href="@{/films/details(id=${item.id})}">Dètail</a>
+        			<a data-th-if="${memberSession!=null && memberSession.id>0}" th:href="@{/avis/creer(idFilm=${item.id})}">Avis</a>
+        			</td>
+        		
         		</tr>
         	</tbody>
         </table>

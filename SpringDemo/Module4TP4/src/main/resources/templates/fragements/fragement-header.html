@@ -7,7 +7,8 @@
         <nav>
             <ul>
                 <li><a href="/films">Films</a></li>
-                <li><a href="/films/creer">Creer</a></li>
+                	
+                <li><a data-th-if="${memberSession!=null && memberSession.id>0 && memberSession.admin}" th:href="@{/films/creer}">Creer</a></li>
                   <li><a href="/contexte">Contextes</a></li>
             </ul>
         </nav>

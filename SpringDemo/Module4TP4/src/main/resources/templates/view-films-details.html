@@ -52,7 +52,13 @@
            <input type="text" name="synopsis" id="inputSynopsis" required disabled
                data-th-value="${films.synopsis}"/>
         </li>
+           <li>
+            <label for="avis">Avis : </label>    
+            <select disabled multiple>
+            	<option data-th-each="avis:${films.avis}" data-th-text="${'- '+avis.commentaire+' ['+avis.note+ ']- ('+ avis.membre.nom+' '+avis.membre.prenom+' )'}"></option>
+            </select>      
            
+        </li>
         </ul>
         </form>
     </main>
