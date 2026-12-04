@@ -1,0 +1,43 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{::title},
+																					contenuPage=~{::main},
+																					ressourceCSS=~{::#ressource})}">
+	<head>
+		
+		<title>List of Films</title>
+	
+		<th:block id="ressource">
+		<link rel="stylesheet" href="/css/demo-table.css">
+		</th:block>
+		
+		
+	</head>
+<body>
+    <main>
+        <h1>Les Films de l'ENI</h1>
+        <table>
+        	<thead>
+        		<tr>
+        			<th>Genre</th>
+        			<th>Annèe</th>
+        			<th>Titre</th>
+        			<th>Rèalisateur</th>
+        			<th>Action</th>
+        		</tr>
+        	</thead>
+        	<tbody>
+        		<tr data-th-each="item:${films}">
+        			<td data-th-text="${item.genre}"></td>
+        			<td data-th-text="${item.annee}"></td>
+        			<td data-th-text="${item.titre}"></td>
+        			<td data-th-text="${item.realisateur}"></td>
+        			<td><a th:href="@{/films/details(id=${item.id})}">Dètail</a>
+        			<a data-th-if="${memberSession!=null && memberSession.id>0}" th:href="@{/avis/creer(idFilm=${item.id})}">Avis</a>
+        			</td>
+        		
+        		</tr>
+        	</tbody>
+        </table>
+    </main>
+</body>
+</html>

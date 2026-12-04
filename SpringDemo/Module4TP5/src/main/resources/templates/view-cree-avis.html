@@ -1,0 +1,18 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{::title},
+																					contenuPage=~{::main},
+																					ressourceCSS=~{::#ressource})}">
+	<head>
+		
+		<title>Avis Ajouter:</title>
+		<th:block id="ressource">
+		<link rel="stylesheet" href="/css/demo-form.css">
+		</th:block>
+	
+	
+	</head>
+<body>
+    <main data-th-replace="~{fragements/fragement-avis-cree :: frag-avis-cree}">
+    </main>
+</body>
+</html>

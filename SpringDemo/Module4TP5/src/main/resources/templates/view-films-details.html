@@ -1,0 +1,66 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{::title},
+																					contenuPage=~{::main},
+																					ressourceCSS=~{::#ressource})}">
+	<head>
+		<title>Film Details:</title>
+		<th:block id="ressource">
+		<link rel="stylesheet" href="/css/demo-form.css">
+		</th:block>
+	
+	
+	</head>
+<body>
+    <main>
+    <form action="/films" method="post">
+        <h1>Dètail du film</h1>
+        		<ul class="flex-outer">
+            <li>
+            <label for="inputGenre">Genre : </label> 
+            <input type="text" name="genre" id="inputGenre" required  disabled
+               data-th-value="${films.genre.titre}"/>
+        </li>
+            <li>
+            <label for="inputAnnee">Annèe : </label> 
+            <input type="text" name="annee" id="inputAnnee" required disabled
+               data-th-value="${films.annee}"/>
+        </li>
+        <li>
+            <label for="titre">Titre : </label> 
+            <input type="text" name="titre" id="inputTitre" required disabled
+               data-th-value="${films.titre}"/>
+        </li>
+        <li>
+            <label for="realisateur">Rèalisateur : </label> 
+            <input type="text" name="realisateur" id="inputRealisateur" required disabled
+               data-th-value="${films.realisateur.nom+ ' '+films.realisateur.prenom}"/>
+        </li>
+        <li>
+            <label for="duree">Durèe : </label> 
+            <input type="text" name="duree" id="inputDuree" required disabled
+               data-th-value="${films.duree}"/>
+        </li>
+        <li>
+            <label for="acteurs">Acteurs : </label>    
+            <select disabled multiple>
+            	<option data-th-each="acteur:${films.acteurs}" data-th-text="${'- '+acteur.nom+ ' ' +acteur.prenom}"></option>
+            </select>      
+           
+        </li>
+         <li>
+            <label for="synopsis">Synopsis : </label>          
+           <input type="text" name="synopsis" id="inputSynopsis" required disabled
+               data-th-value="${films.synopsis}"/>
+        </li>
+           <li>
+            <label for="avis">Avis : </label>    
+            <select disabled multiple>
+            	<option data-th-each="avis:${films.avis}" data-th-text="${'- '+avis.commentaire+' ['+avis.note+ ']- ('+ avis.membre.nom+' '+avis.membre.prenom+' )'}"></option>
+            </select>      
+           
+        </li>
+        </ul>
+        </form>
+    </main>
+</body>
+</html>
