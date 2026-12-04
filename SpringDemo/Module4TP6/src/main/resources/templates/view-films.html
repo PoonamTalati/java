@@ -1,0 +1,43 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{::title},
+																					contenuPage=~{::main},
+																					ressourceCSS=~{::#ressource})}">
+	<head>
+		
+		<title data-th-text="#{view-film-detail.title}"></title>
+	
+		<th:block id="ressource">
+		<link rel="stylesheet" href="/css/demo-table.css">
+		</th:block>
+		
+		
+	</head>
+<body>
+    <main>
+        <h1  data-th-text="#{view-film-detail.h1}"></h1>
+        <table>
+        	<thead>
+        		<tr>
+        			<th data-th-text="#{view-films.th.genre}"></th>
+        			<th data-th-text="#{view-films.th.annee}"></th>
+        			<th data-th-text="#{view-films.th.titre}"></th>
+        			<th data-th-text="#{view-films.th.realisateur}"></th>
+        			<th data-th-text="#{view-films.th.actions}">Action</th>
+        		</tr>
+        	</thead>
+        	<tbody>
+        		<tr data-th-each="item:${films}">
+        			<td data-th-text="${item.genre}"></td>
+        			<td data-th-text="${item.annee}"></td>
+        			<td data-th-text="${item.titre}"></td>
+        			<td data-th-text="${item.realisateur}"></td>
+        			<td><a th:href="@{/films/details(id=${item.id})}"  data-th-text="#{view-films.th.actions.detail}"></a>
+        			<a data-th-if="${memberSession!=null && memberSession.id>0}" th:href="@{/avis/creer(idFilm=${item.id})}"  data-th-text="#{view-films.th.actions.avis}"></a>
+        			</td>
+        		
+        		</tr>
+        	</tbody>
+        </table>
+    </main>
+</body>
+</html>

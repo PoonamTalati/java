@@ -1,0 +1,20 @@
+<!-- Formulaire pour l’ajout d’un cours au formateur -->
+<form xmlns:th="http://www.thymeleaf.org" data-th-fragment="frag-cours-form" 
+        action="/formateurs/genre" method="post">
+    <h1 data-th-text="view-film-form.h1"></h1>
+    <ul class="flex-outer">
+        <li>
+            <label for="selectGenre" data-th-text="frag-film-form.genre" > </label> 
+           <select id="selGenre">
+           		<option data-th-each="genre: ${genreSession}" data-th-text="${genre.titre}"></option>
+           </select>
+        </li>
+        <li><button type="submit" data-th-text="view-avis-form.enregistrer"></button></li>
+    </ul>
+</form>
+
+
+       
+       
+        	
+           
