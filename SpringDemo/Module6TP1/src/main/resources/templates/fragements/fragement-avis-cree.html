@@ -1,0 +1,29 @@
+<form xmlns:th="http://www.thymeleaf.org"
+      data-th-fragment="frag-avis-cree"
+      th:action="@{/avis/{idFilm}/creer(idFilm=${idFilm})}"
+      th:object="${avis}"
+      method="post">
+
+    <h1 data-th-text="#{view-avis-form.h1} + ${titre}"></h1>
+    <div data-th-replace="~{fragements/errors/fragment-errors :: frag-errors}"></div>
+
+    <ul class="flex-outer">
+        <li>
+            <label for="inputNote" data-th-text="#{view-avis-form.note}"></label>
+            <input type="number" th:field="*{note}" id="inputNote" required min="0" max="5" />
+            <div class="error" data-th-if="${#fields.hasErrors('note')}" data-th-errors="*{note}"></div>
+        </li>
+
+        <li>
+            <label for="inputCommentaire" data-th-text="#{view-avis-form.commentaire}"></label>
+            <textarea th:field="*{commentaire}" id="inputCommentaire" required rows="2" cols="2"
+                      minlength="1" maxlength="250"
+                      placeholder="Commentaire associé (entre 1 et 250 caractères)"></textarea>
+            <div class="error" data-th-if="${#fields.hasErrors('commentaire')}" data-th-errors="*{commentaire}"></div>
+        </li>
+
+        <li>
+            <button type="submit" data-th-text="#{view-avis-form.enregistrer}"></button>
+        </li>
+    </ul>
+</form>
