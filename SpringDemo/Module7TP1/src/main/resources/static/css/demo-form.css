@@ -1,0 +1,197 @@
+@charset "UTF-8";
+
+.film-card,
+form {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 780px;
+	margin: 1.5rem auto;
+	padding: 2rem 2.25rem;
+	background: var(--bg-surface, #ffffff);
+	border: 1px solid var(--border-subtle, rgba(15, 41, 74, 0.1));
+	border-top: 4px solid var(--blue-primary, #1d4ed8);
+	border-radius: var(--radius-md, 14px);
+	box-shadow: var(--shadow-md, 0 14px 32px rgba(9, 26, 48, 0.1));
+}
+
+.film-card *,
+form * {
+	box-sizing: border-box;
+}
+
+.film-card h1,
+form h1 {
+	margin: 0 0 1.5rem;
+	font-size: 1.5rem;
+	color: var(--bg-navy, #0f294a);
+}
+
+.flex-outer {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.flex-outer > li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 0.5rem 1.25rem;
+}
+
+/* Fixed-width label column on desktop */
+.flex-outer > li > label {
+	flex: 0 0 150px;
+	padding-top: 0.65rem; /* aligns text baseline with input padding */
+	font-weight: 600;
+	font-size: 0.92rem;
+	color: var(--bg-navy, #0f294a);
+}
+
+/* Control / value takes the remaining space on the same row */
+.flex-outer > li > :nth-child(2) {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+/* Form Controls */
+.flex-outer input[type="text"],
+.flex-outer input[type="number"],
+.flex-outer input[type="email"],
+.flex-outer input[type="password"],
+.flex-outer select,
+.flex-outer textarea {
+	width: 100%;
+	padding: 0.65rem 0.9rem;
+	font-family: inherit;
+	font-size: 0.95rem;
+	color: var(--text-primary, #0f172a);
+	background-color: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: var(--radius-sm, 8px);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.flex-outer textarea {
+	min-height: 50px;
+	resize: vertical;
+	line-height: 1.5;
+}
+
+/* Nested list (e.g., list of actors in detail view) */
+.flex-outer ul {
+	list-style: none;
+	margin: 0;
+	padding: 0.65rem 0.9rem;
+	background-color: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: var(--radius-sm, 8px);
+	color: var(--text-primary, #0f172a);
+	line-height: 1.5;
+}
+
+/* Focus State */
+.flex-outer input:focus,
+.flex-outer select:focus,
+.flex-outer textarea:focus {
+	outline: none;
+	border-color: var(--blue-primary, #1d4ed8);
+	box-shadow: 0 0 0 3px var(--blue-soft, rgba(29, 78, 216, 0.12));
+}
+
+/* Disabled / Read-Only State */
+.flex-outer input:disabled,
+.flex-outer select:disabled,
+.flex-outer textarea:disabled {
+	color: var(--text-primary, #0f172a);
+	background-color: #f8fafc;
+	border-color: #e2e8f0;
+	cursor: default;
+	opacity: 1;
+}
+
+/* Submit / Action Button */
+.flex-outer li button {
+	margin-left: auto;
+	margin-top: 0.5rem;
+	padding: 0.65rem 1.4rem;
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #ffffff;
+	background-color: var(--blue-primary, #1d4ed8);
+	border: none;
+	border-radius: var(--radius-sm, 8px);
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+	transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flex-outer li button:hover {
+	background-color: var(--blue-hover, #1e40af);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+}
+.flex-outer input.error,
+.flex-outer select.error,
+.flex-outer textarea.error,
+.flex-outer input:user-invalid,
+.flex-outer select:user-invalid,
+.flex-outer textarea:user-invalid {
+	border-color: #dc2626;
+	background-color: #fef2f2;
+}
+
+.flex-outer input.error:focus,
+.flex-outer select.error:focus,
+.flex-outer textarea.error:focus {
+	border-color: #dc2626;
+	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* Message under the field */
+.error-message {
+	flex: 0 0 100%;
+	margin: -0.25rem 0 0 calc(150px + 1.25rem); /* aligned with the control column */
+	font-size: 0.82rem;
+	font-weight: 500;
+	color: #dc2626;
+}
+
+.error-message::before {
+	content: "⚠ ";
+}
+
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+	.film-card,
+	form {
+		padding: 1.25rem;
+		margin: 0.75rem;
+	}
+
+	.flex-outer > li {
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	.flex-outer > li > label {
+		flex: none;
+		padding-top: 0;
+	}
+
+	.flex-outer > li > :nth-child(2) {
+		width: 100%;
+	}
+	.error-message {
+		margin-left: 0;
+	}
+}
+
+	

@@ -69,6 +69,7 @@ public class TutorController {
 		return "view-tutor-detail";
 	}
 
+	
 	@PostMapping("/detail")
 	public String mettreAJourFormateur(@Valid @ModelAttribute("formateur") Formateur f, BindingResult bindingresult) {
 		System.out.println("Les paramètres: " + f);
@@ -141,4 +142,8 @@ public class TutorController {
 		}
 
 	}
+
+
+
+
 }

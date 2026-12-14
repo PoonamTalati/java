@@ -29,16 +29,16 @@ public class EniSecurityConfig {
 	{
 		http.authorizeHttpRequests(auth -> {
 			auth.requestMatchers(HttpMethod.GET, "/formateurs").hasAnyRole("EMPLOYE", "FORMATEUR", "ADMIN")
-			.requestMatchers(HttpMethod.GET, "/formateurs/detail").hasAnyRole("FORMATEUR", "ADMIN")
-			.requestMatchers(HttpMethod.POST, "/formateurs/detail").hasAnyRole("FORMATEUR", "ADMIN")
-			.requestMatchers(HttpMethod.GET, "/formateurs/detail/data", "/formateurs/detail/variable", "/formateurs/detail/variable/*")
-				.hasAnyRole("FORMATEUR", "ADMIN")
-			.requestMatchers(HttpMethod.POST, "/formateurs/cours").hasAnyRole("FORMATEUR", "ADMIN")
-			.requestMatchers(HttpMethod.GET, "/formateurs/creer").hasRole("ADMIN")
-			.requestMatchers(HttpMethod.POST, "/formateurs/creer").hasRole("ADMIN")
-			.requestMatchers("/contexte/SessionEtRequest").hasRole("ADMIN")
-			.requestMatchers("/", "/login", "/css/**", "/images/**").permitAll()
-					.anyRequest().denyAll();
+					.requestMatchers(HttpMethod.GET, "/formateurs/detail").hasAnyRole("FORMATEUR", "ADMIN")
+					.requestMatchers(HttpMethod.POST, "/formateurs/detail").hasAnyRole("FORMATEUR", "ADMIN")
+					.requestMatchers(HttpMethod.GET, "/formateurs/detail/data", "/formateurs/detail/variable",
+							"/formateurs/detail/variable/*")
+					.hasAnyRole("FORMATEUR", "ADMIN").requestMatchers(HttpMethod.POST, "/formateurs/cours")
+					.hasAnyRole("FORMATEUR", "ADMIN").requestMatchers(HttpMethod.GET, "/formateurs/creer")
+					.hasRole("ADMIN").requestMatchers(HttpMethod.POST, "/formateurs/creer").hasRole("ADMIN")
+					.requestMatchers("/contexte/SessionEtRequest").hasRole("ADMIN").requestMatchers("/error")
+					.permitAll().requestMatchers("/", "/login", "/css/**", "/images/**").permitAll().anyRequest()
+					.denyAll();
 		});
 		http.formLogin(form -> {
 			form.loginPage("/login").permitAll();

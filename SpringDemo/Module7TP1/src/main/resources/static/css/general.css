@@ -1,0 +1,151 @@
+@charset "UTF-8";
+
+:root {
+	--bg-page: #eef3f9;
+	--bg-surface: #ffffff;
+	--bg-subtle: #e2e8f0;
+	--bg-navy: #0f294a;
+	--bg-navy-deep: #091a30;
+	--text-primary: #0f172a;
+	--text-muted: #475569;
+	--text-on-dark: #f8fafc;
+	--text-on-dark-muted: #cbd5e1;
+	--blue-primary: #1d4ed8;
+	--blue-hover: #1e40af;
+	--blue-soft: rgba(29, 78, 216, 0.1);
+	--border-subtle: rgba(15, 41, 74, 0.1);
+	--shadow-sm: 0 2px 10px rgba(9, 26, 48, 0.06);
+	--shadow-md: 0 14px 32px rgba(9, 26, 48, 0.1);
+	--radius-sm: 8px;
+	--radius-md: 14px;
+	--transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.55;
+	color: var(--text-primary);
+	background: linear-gradient(180deg, #dbeafe 0%, var(--bg-page) 220px, var(--bg-page) 100%);
+}
+
+/* Header & Navigation */
+header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 0.95rem 2.5rem;
+	color: var(--text-on-dark);
+	background: linear-gradient(90deg, var(--bg-navy-deep) 0%, var(--bg-navy) 100%);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	box-shadow: var(--shadow-sm);
+}
+
+#nav-title {
+	margin-right: auto;
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+#nav-title a {
+	color: var(--text-on-dark);
+	text-decoration: none;
+}
+
+header nav ul {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	list-style: none;
+}
+
+header nav a {
+	display: inline-block;
+	padding: 0.45rem 0.95rem;
+	border-radius: var(--radius-sm);
+	text-decoration: none;
+	font-weight: 500;
+	color: var(--text-on-dark-muted);
+	transition: color var(--transition), background-color var(--transition);
+}
+
+header nav a:hover {
+	color: #ffffff;
+	background-color: rgba(255, 255, 255, 0.14);
+}
+header nav a>img {width: 25px;}
+/* Main Content Area */
+main {
+	flex: 1;
+	width: 100%;
+	max-width: 1120px;
+	margin: 2rem auto;
+	padding: 0 1.5rem;
+}
+
+main h1 {
+	margin-bottom: 1.25rem;
+	font-size: 1.85rem;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	color: var(--bg-navy);
+}
+
+/* Centered Hero / Welcome Card */
+.center-main {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 360px;
+}
+
+.center-section {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	max-width: 680px;
+	padding: 2.6rem 2.2rem;
+	text-align: center;
+	background: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-top: 4px solid var(--blue-primary);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-md);
+}
+
+.center-section h1 {
+	margin: 0 0 0.65rem;
+	font-size: 2rem;
+	color: var(--bg-navy);
+}
+
+.center-section h2 {
+	font-size: 1.05rem;
+	font-weight: 400;
+	color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+	padding: 1.15rem 2rem;
+	text-align: center;
+	font-size: 0.875rem;
+	color: var(--text-muted);
+	background: var(--bg-surface);
+	border-top: 1px solid var(--border-subtle);
+}

@@ -1,0 +1,22 @@
+<!Doctype html>
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{::title},
+																					contenuPage=~{::main},
+																					ressourceCSS=~{::#ressource})}">
+	<head>
+		
+		<title data-th-text="#{view-film-form.title}"></title>
+		<th:block id="ressource">
+		<link rel="stylesheet" href="/css/demo-form.css">
+		<link rel="stylesheet" href="/css/demo-error.css">
+		</th:block>
+	
+	
+	</head>
+<body>
+
+    <main>
+    <div data-th-replace="~{fragements/fragement-films-cree :: frag-film-cree}"></div>
+    <!-- <div data-th-replace="~{fragements/fragement-cours-form :: frag-cours-form}"></div> -->
+    </main>
+</body>
+</html>
