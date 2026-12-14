@@ -1,0 +1,22 @@
+<header xmlns:th="http://www.thymeleaf.org"
+	data-th-fragment="frag-header(navigation)">
+	<h1 id="nav-title">
+		<a href="/" data-th-text="#{frag-entete.h1}"></a>
+		
+		<div>
+			<a href="/?language=fr"><img alt="Français"
+				src="/images/French.webp"></a> <a href="/?language=en"><img
+				alt="English" src="/images/English.webp"></a>
+		</div>
+		
+	</h1>
+	<div class="header-card"
+			data-th-if="${#authorization.expression('isAuthenticated()')}">
+			<span
+				data-th-text="#{frag-entete.security.pseudo} + ${#authentication.name}"></span>
+			<span
+				data-th-text="#{frag-entete.security.roles} + ${#authentication.principal.authorities}"></span>
+		</div>
+	
+	<nav data-th-replace="${navigation}"></nav>
+</header>
