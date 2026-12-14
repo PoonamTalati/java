@@ -1,0 +1,11 @@
+<header xmlns:th="http://www.thymeleaf.org" data-th-fragment="frag-header(navigation)">
+    <h1 id="nav-title">
+        <a href="/"  data-th-text= "#{frag-entete.h1}">Démonstrations Spring Web</a>
+                      
+                               <div>
+            <a href="/?language=fr"><img alt="Français" src="/images/French.webp"></a> 
+            <a href="/?language=en"><img alt="English" src="/images/English.webp"></a>
+            </div>
+    </h1> 
+     <nav data-th-replace="${navigation}"></nav>
+</header>
