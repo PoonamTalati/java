@@ -105,20 +105,7 @@ public class FilmServiceImpl implements FilmService {
 		isValid &= validerRealisateru(film.getRealisateur(), be);
 		if (isValid) {
 			filmDAO.create(film);
-			//Test for film
-			/*
-			 * Participant fauxActeur = new Participant(); fauxActeur.setId(999999L); // ID
-			 * that does not exist in PARTICIPANT table
-			 * participantDAO.createActeur(fauxActeur.getId(), film.getId());
-			 */
 			
-			if (film.getActeurs() != null) {
-				for (Participant acteur : film.getActeurs()) {
-					if (acteur != null) {
-						participantDAO.createActeur(acteur.getId(), film.getId());
-					}
-				}
-			}
 		} else {
 			be.add(BusinessCode.BLL_FILM_CREER_ERREUR);
 			throw be;

@@ -10,10 +10,20 @@
         </th:block>
         <nav>
             <ul>
-                <li><a href="/films" data-th-text="#{frag-entete.a.films}"></a></li>
-                	
-                <li><a data-th-if="${memberSession!=null && memberSession.id>0 && memberSession.admin}" th:href="@{/films/creer}" data-th-text="#{frag-entete.a.films.creer}"></a></li>
-                  <li><a href="/contexte" data-th-text="#{frag-entete.a.contexte}" >Contextes</a></li>
+          
+			    <li data-th-if="${!#authorization.expression('isAuthenticated()')}">
+			        <a href="/login" data-th-text="#{frag-entete.a.connexion}"></a>
+			    </li> 
+			
+			    <li data-th-if="${#authorization.expression('isAuthenticated()')}">
+			        <a href="/logout" data-th-text="#{frag-entete.a.deconnexion}"></a>
+			    </li>
+	             <li><a href="/films" data-th-text="#{frag-entete.a.films}"></a></li>
+                	<li data-th-if="${#authorization.expression('hasRole(''ADMIN'')')}">
+   					 <a  th:href="@{/films/creer}" data-th-text="#{frag-entete.a.films.creer}"></a>
+				</li>
+                
+                 
             </ul>
         </nav>
     </header>

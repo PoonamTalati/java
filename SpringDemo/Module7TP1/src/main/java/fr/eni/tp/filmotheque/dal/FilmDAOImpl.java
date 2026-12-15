@@ -2,7 +2,9 @@ package fr.eni.tp.filmotheque.dal;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -71,8 +73,11 @@ public class FilmDAOImpl implements FilmDAO {
 			f.setId(keyholder.getKey().longValue());
 		}
 		if (f.getActeurs() != null && f.getId() > 0) {
+			Set<Long> seenActorIds = new HashSet<>();
 			for (Participant acteur : f.getActeurs()) {
-				participantDAO.createActeur(acteur.getId(), f.getId());
+				if (acteur != null && acteur.getId() > 0 && seenActorIds.add(acteur.getId())) {
+					participantDAO.createActeur(acteur.getId(), f.getId());
+				}
 			}
 		}
 	}

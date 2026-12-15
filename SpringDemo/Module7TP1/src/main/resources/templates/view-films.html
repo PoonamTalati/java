@@ -32,7 +32,7 @@
         			<td data-th-text="${item.titre}"></td>
         			<td data-th-text="${item.realisateur}"></td>
         			<td><a th:href="@{/films/details(id=${item.id})}"  data-th-text="#{view-films.th.actions.detail}"></a>
-        			<a data-th-if="${memberSession!=null && memberSession.id>0}" th:href="@{/avis/{idFilm}/creer(idFilm=${item.id})}"  data-th-text="#{view-films.th.actions.avis}"></a>
+        			<a  th:href="@{/avis/{idFilm}/creer(idFilm=${item.id})}"  data-th-text="#{view-films.th.actions.avis}"></a>
         			</td>
         		
         		</tr>
