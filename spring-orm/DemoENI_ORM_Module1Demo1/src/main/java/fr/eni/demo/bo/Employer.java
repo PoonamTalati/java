@@ -1,5 +1,11 @@
 package fr.eni.demo.bo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,12 +23,25 @@ import lombok.Data;
 @ToString
 @Builder
 //@Data
+@Entity
+@Table(name="EMPLOYEE")
 public class Employer {
+		@Id
+		@GeneratedValue(strategy = GenerationType.IDENTITY)
+		@Column(name = "EMPLOYEE_ID")
 		private int id;
+		@Column(name = "LAST_NAME", nullable = false, length = 90)
 		private String nom;
+		@Column(name = "FIRST_NAME", nullable = false, length = 90)
 		private String prenom;
+		@Column(name = "EMAIL",unique = true, nullable = false, length = 255)
 		private String email;
+		@Column(name = "EMPLOYEE_REGISTRATION",unique = true, nullable = false, length = 100)
 		private String immatriculation;
+		
+		@Column(name = "HOME_PHONE_NUMBER", length = 12)
 		private String numDom;
+		
+		@Column(name = "MOBILE_PHONE_NUMBER", length = 12)
 		private String numPortable;
 }
