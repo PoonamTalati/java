@@ -1,0 +1,90 @@
+package fr.eni.demo.bll;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import fr.eni.demo.bo.Employer;
+import fr.eni.demo.dal.EmployeDAO;
+import lombok.extern.slf4j.Slf4j;
+
+@SpringBootTest
+@Slf4j
+public class TestEmployeService {
+	private EmployeService employeeService;
+	
+	@Mock
+	private EmployeDAO employeDaoRepository;
+	
+	@BeforeEach
+	void init()
+	{
+		MockitoAnnotations.openMocks(this);
+		employeeService=new EmployeServiceImpl(employeDaoRepository);
+	}
+	
+	@Test
+	void test_add_withAllParameter()
+	{
+		int id=1;
+		Employer annelise= Employer.builder()
+				.id(id)
+				.nom("Baille")
+				.prenom("Anne-Lise")
+				.immatriculation("FR-156265")
+				.numDom("0752431124")
+				.numPortable("56894512")
+				.build();
+		
+		when(employeDaoRepository.read(id)).thenReturn(annelise);
+		employeeService.add(annelise);
+		Employer emp=employeDaoRepository.read(id);
+		assertNotNull(emp);
+		assertThat(annelise.getImmatriculation()).isEqualTo(emp.getImmatriculation());
+		assertThat(annelise.getEmail()).isEqualTo(emp.getEmail());
+		assertThat(annelise.getNom()).isEqualTo(emp.getNom());
+		assertThat(annelise.getPrenom()).isEqualTo(emp.getPrenom());
+		assertThat(annelise.getImmatriculation()).isEqualTo(emp.getImmatriculation());
+		
+	}
+	
+	@Test
+	public void testNullEmployee()
+	{
+		assertThrows(RuntimeException.class, ()->employeeService.add(null));
+	}
+	@Test
+	public void testImmatriculEmployee()
+	{
+	
+		Employer emp1= Employer.builder()
+				.id(1)
+				.nom("Baille")
+				.prenom("Anne-Lise")
+				.immatriculation("FR-156265")
+				.numDom("0752431124")
+				.numPortable("56894512")
+				.build();
+		
+		employeeService.add(emp1);
+		when(employeDaoRepository.findByImmatriculation("FR-156265")).thenReturn(emp1);
+		
+		Employer emp2= Employer.builder()
+				.id(2)
+				.nom("Talati")
+				.prenom("Poonam")
+				.immatriculation("FR-156265")
+				.numDom("06894523")
+				.numPortable("123456789")
+				.build();
+		
+		assertThrows(RuntimeException.class, ()->employeeService.add(emp2));
+	}
+}
