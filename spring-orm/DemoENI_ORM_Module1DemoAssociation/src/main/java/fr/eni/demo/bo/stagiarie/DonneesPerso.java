@@ -42,6 +42,5 @@ public class DonneesPerso {
 
 	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
 	@JoinColumn(name="STUDENT_ID")
-	
 	private EtudiantEni etudiantEni;
 }

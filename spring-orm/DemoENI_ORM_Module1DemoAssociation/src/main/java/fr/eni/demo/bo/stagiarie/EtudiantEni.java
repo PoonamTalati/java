@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -35,9 +36,15 @@ public class EtudiantEni {
 	private String email;
 	
 	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
-	@JoinColumn(name="STUDENT_ID")
+	@JoinColumn(name = "DONNEES_PERSO_ID")
 	@ToString.Exclude
 	@EqualsAndHashCode.Exclude
 	private DonneesPerso donnePerso;
+	
+	@ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@JoinColumn(name="CLASS_ID")
+	@ToString.Exclude
+	private Promo promo;
+	
 	
 }
