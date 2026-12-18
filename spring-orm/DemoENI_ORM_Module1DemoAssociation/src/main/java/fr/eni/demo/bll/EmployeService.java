@@ -3,12 +3,13 @@ package fr.eni.demo.bll;
 import java.util.List;
 
 import fr.eni.demo.bo.Adresse;
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
+
 
 public interface EmployeService {
 
-	public void add(Employer employee);
-	public List<Employer> getAll();
+	public void add(Employe employee);
+	public List<Employe> getAll();
 	
-	public void addEmployee(Employer emp, Adresse address);
+	public void addEmployee(Employe emp, Adresse address);
 }

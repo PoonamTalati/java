@@ -13,7 +13,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
 
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -28,7 +28,7 @@ public class TestEmployeRepository {
 
 	@Test
 	public void test_save() {
-		final Employer entiteASauver = Employer
+		final Employe entiteASauver = Employe
 				.builder()
 				.nom("BAILLE")
 				.prenom("Anne-Lise")
@@ -38,7 +38,7 @@ public class TestEmployeRepository {
 				.build();
 
 		// Appel du comportement
-		final Employer entite = repository.save(entiteASauver);
+		final Employe entite = repository.save(entiteASauver);
 		log.info(entite.toString());
 
 		// Vérification de l'identifiant de l'employé
@@ -48,7 +48,7 @@ public class TestEmployeRepository {
 	@Test
 	public void test_findById() {
 		// Contexte de la DB
-		final Employer entite = Employer
+		final Employe entite = Employe
 				.builder()
 				.nom("DAUTAIS")
 				.prenom("Servane")
@@ -65,11 +65,11 @@ public class TestEmployeRepository {
 
 		// Appel du traitement
 		int id = entite.getId();
-		final Optional<Employer> op = repository.findById(id);
+		final Optional<Employe> op = repository.findById(id);
 		// Vérification que l'Optional contienne une entité
 		assertThat(op.isPresent()).isTrue();
 		// Récupération de l'entité
-		final Employer entiteDB = op.get();
+		final Employe entiteDB = op.get();
 		log.info(entiteDB.toString());
 		// Validation de l'entité
 		assertThat(entiteDB.getId()).isEqualTo(id);
@@ -79,7 +79,7 @@ public class TestEmployeRepository {
 	@Test
 	public void test_update() {
 		// Contexte de la DB
-		final Employer entite = Employer
+		final Employe entite = Employe
 				.builder()
 				.nom("LACHESNAIS")
 				.prenom("Frédéric")
@@ -98,7 +98,7 @@ public class TestEmployeRepository {
 		entite.setNom("DELACHESNAIS");
 
 		// Appel du traitement
-		final Employer entiteDB = repository.save(entite);
+		final Employe entiteDB = repository.save(entite);
 		assertThat(entiteDB.getId()).isEqualTo(entite.getId());
 		assertThat(entiteDB.getNom()).isEqualTo(entite.getNom());
 		log.info("MISE A JOUR : " + entiteDB.toString());
@@ -106,7 +106,7 @@ public class TestEmployeRepository {
 
 	@Test
 	public void test_delete() {
-		final Employer entite = Employer
+		final Employe entite = Employe
 				.builder()
 				.nom("BAILLE")
 				.prenom("Anne-Lise")
@@ -125,14 +125,14 @@ public class TestEmployeRepository {
 		repository.delete(entite);
 
 		// Vérification que l'entité a été supprimée
-		Employer entityDB = entityManager.getEntityManager().find(Employer.class, entite.getId());
+		Employe entityDB = entityManager.getEntityManager().find(Employe.class, entite.getId());
 		assertNull(entityDB);
 	}
 
 	// Vérifier que s’il n’y a pas d’enregistrement en base, nous remontons vide
 	@Test
 	public void test_find_all_is_empty() {
-		final List<Employer> lstEntites = repository.findAll();
+		final List<Employe> lstEntites = repository.findAll();
 		assertThat(lstEntites).isEmpty();
 	}
 
@@ -142,15 +142,15 @@ public class TestEmployeRepository {
 		// Contexte de la DB
 		jeuDeDonnees();
 
-		final List<Employer> lstEntites = repository.findAll();
+		final List<Employe> lstEntites = repository.findAll();
 		assertThat(lstEntites.size()).isGreaterThan(0);
 		log.info(lstEntites.toString());
 	}
 
 	// Création d’un jeu de données pour simuler la base
 	private void jeuDeDonnees() {
-		final List<Employer> lstEntites = new ArrayList<>();
-		lstEntites.add(Employer
+		final List<Employe> lstEntites = new ArrayList<>();
+		lstEntites.add(Employe
 				.builder()
 				.nom("BAILLE")
 				.prenom("Anne-Lise")
@@ -158,7 +158,7 @@ public class TestEmployeRepository {
 				.immatriculation("ENI_ECOLE_12398")
 				.numDom("02XXXXXXXX")
 				.build());
-		lstEntites.add(Employer
+		lstEntites.add(Employe
 				.builder()
 				.nom("DAUTAIS")
 				.prenom("Servane")
@@ -166,7 +166,7 @@ public class TestEmployeRepository {
 				.immatriculation("ENI_ECOLE_09397")
 				.numPortable("06XXXXXXXX")
 				.build());
-		lstEntites.add(Employer
+		lstEntites.add(Employe
 				.builder()
 				.nom("DELACHESNAIS")
 				.prenom("Frédéric")

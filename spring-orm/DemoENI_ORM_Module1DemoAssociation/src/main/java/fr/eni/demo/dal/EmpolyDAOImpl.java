@@ -5,20 +5,20 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
 
 @Component
 public class EmpolyDAOImpl implements EmployeDAO {
 
-	private List<Employer> empolyees=new ArrayList<Employer>();
+	private List<Employe> empolyees=new ArrayList<Employe>();
 	
 	@Override
-	public void create(Employer employee) {
+	public void create(Employe employee) {
 		empolyees.add(employee);
 	}
 
 	@Override
-	public Employer read(Integer id) {
+	public Employe read(Integer id) {
 		
 		return empolyees.stream()
 				.filter(item->item.getId()==id)
@@ -27,12 +27,12 @@ public class EmpolyDAOImpl implements EmployeDAO {
 	}
 
 	@Override
-	public List<Employer> findall() {	
+	public List<Employe> findall() {	
 		return empolyees;
 	}
 
 	@Override
-	public Employer findByImmatriculation(String immatriculation) {
+	public Employe findByImmatriculation(String immatriculation) {
 		return empolyees.stream()
 				.filter(item->item.getImmatriculation()==immatriculation)
 				.findAny()
@@ -40,8 +40,8 @@ public class EmpolyDAOImpl implements EmployeDAO {
 	}
 
 	@Override
-	public void update(Employer employee) {
-		Employer emp=read(employee.getId());
+	public void update(Employe employee) {
+		Employe emp=read(employee.getId());
 		if(emp!=null)
 		{
 			emp.setEmail(employee.getEmail());
@@ -51,7 +51,7 @@ public class EmpolyDAOImpl implements EmployeDAO {
 	}
 
 	@Override
-	public void delete(Employer employee) {
+	public void delete(Employe employee) {
 		empolyees.remove(employee);
 
 	}

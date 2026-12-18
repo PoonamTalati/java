@@ -6,7 +6,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
 import fr.eni.demo.bo.Adresse;
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
 import fr.eni.demo.dal.EmployeRepository;
 import lombok.extern.slf4j.Slf4j;
 
@@ -20,7 +20,7 @@ public class TestOneToOneUni {
     TestEntityManager entityManager;
 
     Adresse adresse;
-    Employer employe;
+    Employe employe;
 
     @BeforeEach
     public void before() {
@@ -30,7 +30,7 @@ public class TestOneToOneUni {
 			 .ville("Rennes")
 			 .build();
 
-	employe = Employer.builder()
+	employe = Employe.builder()
 			 .nom("BAILLE")
 			 .prenom("Anne-Lise")
 			 .email("abaille@campus-eni.fr")

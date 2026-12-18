@@ -13,7 +13,8 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
+
 import fr.eni.demo.dal.AddressRepository;
 import fr.eni.demo.dal.EmployeDAO;
 import fr.eni.demo.dal.EmployeRepository;
@@ -41,7 +42,7 @@ public class TestEmployeService {
 	void test_add_withAllParameter()
 	{
 		int id=1;
-		Employer annelise= Employer.builder()
+		Employe annelise= Employe.builder()
 				.id(id)
 				.nom("Baille")
 				.prenom("Anne-Lise")
@@ -54,8 +55,8 @@ public class TestEmployeService {
 		 
 		employeeService.add(annelise);
 		
-		Optional<Employer> op=employeDaoRepository.findById(id);
-		Employer emp= op.get();
+		Optional<Employe> op=employeDaoRepository.findById(id);
+		Employe emp= op.get();
 		assertNotNull(emp);
 		assertThat(annelise.getImmatriculation()).isEqualTo(emp.getImmatriculation());
 		assertThat(annelise.getEmail()).isEqualTo(emp.getEmail());
@@ -74,7 +75,7 @@ public class TestEmployeService {
 	public void testImmatriculEmployee()
 	{
 	
-		Employer emp1= Employer.builder()
+		Employe emp1= Employe.builder()
 				.id(1)
 				.nom("Baille")
 				.prenom("Anne-Lise")
@@ -87,7 +88,7 @@ public class TestEmployeService {
 		//Todo task to be done
 		//when(employeDaoRepository.f++++++++indByImmatriculation("FR-156265")).thenReturn(emp1);
 		
-		Employer emp2= Employer.builder()
+		Employe emp2= Employe.builder()
 				.id(2)
 				.nom("Talati")
 				.prenom("Poonam")

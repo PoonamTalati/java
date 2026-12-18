@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import fr.eni.demo.bo.Adresse;
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
 import fr.eni.demo.dal.EmployeRepository;
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,7 +21,7 @@ public class TestOneToOneUniFetch {
 	EmployeRepository repository;
 	
 	Adresse adresse ;	
-	Employer employe ;
+	Employe employe ;
 	
 
 	@BeforeEach
@@ -33,7 +33,7 @@ public class TestOneToOneUniFetch {
 				.ville("Rennes")
 				.build();
 		
-		employe = Employer
+		employe = Employe
 				.builder()
 				.nom("BAILLE")
 				.prenom("Anne-Lise")
@@ -46,7 +46,7 @@ public class TestOneToOneUniFetch {
 		employe.setAddress(adresse);
 		
 		// Appel du comportement
-		final Employer employeDB = repository.save(employe);
+		final Employe employeDB = repository.save(employe);
 		log.info(employeDB.toString());
 
 		// Vérification de l'identifiant de l'employé
@@ -61,11 +61,11 @@ public class TestOneToOneUniFetch {
 	public void test_findById() {
 		// Appel du traitement
 		int id = employe.getId();
-		final Optional<Employer> op = repository.findById(id);
+		final Optional<Employe> op = repository.findById(id);
 		// Vérification que l'Optional contienne une entité
 		assertThat(op.isPresent()).isTrue();
 		// Récupération de l'entité
-		final Employer employeDB = op.get();
+		final Employe employeDB = op.get();
 		// Validation de l'entité
 		assertThat(employeDB.getId()).isEqualTo(id);
 		assertThat(employeDB.getImmatriculation()).isEqualTo(employe.getImmatriculation());

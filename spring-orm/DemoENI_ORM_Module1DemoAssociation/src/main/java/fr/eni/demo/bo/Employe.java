@@ -10,6 +10,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -28,8 +29,8 @@ import lombok.ToString;
 @Builder
 //@Data
 @Entity
-@Table(name="EMPLOYEE")
-public class Employer {
+@Table(name="EMPLOYEE_Civil")
+public class Employe {
 		@Id
 		@GeneratedValue(strategy = GenerationType.IDENTITY)
 		@Column(name = "EMPLOYEE_ID")
@@ -52,4 +53,8 @@ public class Employer {
 		
 		@Column(name = "MOBILE_PHONE_NUMBER", length = 12)
 		private String numPortable;
+		
+		@ManyToOne
+		@JoinColumn(name="CIVILITY_ID")
+		private Civilite civilite;
 }

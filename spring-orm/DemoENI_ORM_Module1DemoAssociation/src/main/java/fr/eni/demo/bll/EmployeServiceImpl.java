@@ -8,7 +8,7 @@ import javax.management.RuntimeErrorException;
 import org.springframework.stereotype.Service;
 
 import fr.eni.demo.bo.Adresse;
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
 import fr.eni.demo.dal.EmployeDAO;
 import fr.eni.demo.dal.EmployeRepository;
 import fr.eni.demo.dal.EmpolyDAOImpl;
@@ -30,7 +30,7 @@ public class EmployeServiceImpl implements EmployeService {
 	}
 	
 	@Override
-	public void add(Employer employee) {
+	public void add(Employe employee) {
 		
 		if(employee==null)
 		{
@@ -45,7 +45,7 @@ public class EmployeServiceImpl implements EmployeService {
 	}
 
 	@Override
-	public List<Employer> getAll() {
+	public List<Employe> getAll() {
 		return employeRepository.findAll();
 	}
 
@@ -57,7 +57,7 @@ public class EmployeServiceImpl implements EmployeService {
 	private void validimmatriculation(String immatriculation) {
 		//Employer emp= employeeService.findByImmatriculation(immatriculation);
 		//TO DO Need to implement this after
-		Employer emp=null;
+		Employe emp=null;
 		if(emp!=null)
 		{
 			throw new RuntimeException("The immatriculation can not be duplicate");
@@ -66,7 +66,7 @@ public class EmployeServiceImpl implements EmployeService {
 
 	@Override
 	@Transactional
-	public void addEmployee(Employer emp, Adresse address) {
+	public void addEmployee(Employe emp, Adresse address) {
 		if(emp==null)
 		{
 			throw new RuntimeException("Class Employee is null");

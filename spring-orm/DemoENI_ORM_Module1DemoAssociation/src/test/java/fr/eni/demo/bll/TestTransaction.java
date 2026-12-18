@@ -10,7 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import fr.eni.demo.bo.Adresse;
-import fr.eni.demo.bo.Employer;
+import fr.eni.demo.bo.Employe;
+
 import fr.eni.demo.dal.AddressRepository;
 import fr.eni.demo.dal.EmployeRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -36,7 +37,7 @@ public class TestTransaction {
 				.ville("Nantes")
 				.build();
 
-		final Employer employe = Employer
+		final Employe employe = Employe
 				.builder()
 				.nom("GOBIN")
 				.prenom("Stéphane")
@@ -66,7 +67,7 @@ public class TestTransaction {
 				.ville("Rennes")
 				.build();
 
-		final Employer employe = Employer
+		final Employe employe = Employe
 				.builder()
 				.nom("BAILLE")
 				.prenom("Anne-Lise")
@@ -88,8 +89,8 @@ public class TestTransaction {
 				.orElse(null);
 		assertThat(adresseDB).isNull();
 
-		List<Employer> employes = employeRepository.findAll();
-		Employer employeDB = employes
+		List<Employe> employes = employeRepository.findAll();
+		Employe employeDB = employes
 				.stream()
 				.filter(item -> item.getImmatriculation()
 						.equals("ENI_ECOLE_12398"))
