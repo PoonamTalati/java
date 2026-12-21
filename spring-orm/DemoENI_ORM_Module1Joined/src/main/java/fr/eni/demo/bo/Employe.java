@@ -30,11 +30,11 @@ import lombok.experimental.SuperBuilder;
 //@Data
 @Entity
 @Table(name="EMPLOYEE")
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy = InheritanceType.JOINED)
 
 public class Employe {
 		@Id
-		@GeneratedValue(strategy = GenerationType.TABLE)
+		@GeneratedValue(strategy = GenerationType.IDENTITY)
 		@Column(name = "EMPLOYEE_ID")
 		private int id;
 		
