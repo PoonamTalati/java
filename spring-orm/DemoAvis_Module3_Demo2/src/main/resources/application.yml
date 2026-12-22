@@ -1,0 +1,16 @@
+#Data Source
+spring:
+ mongodb:
+  uri: mongodb://sa:123456@localhost:27017/Demo_ENI_Ecole?authSource=admin
+ data:
+   mongodb:
+      auto-index-creation: true
+#Log 
+logging: 
+  level: 
+   org: 
+     springframework: 
+        data:
+         mongodb: 
+          core: 
+            MongoTemplate: DEBUG
