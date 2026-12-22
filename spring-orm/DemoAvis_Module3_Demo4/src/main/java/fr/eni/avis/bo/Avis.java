@@ -2,6 +2,7 @@ package fr.eni.avis.bo;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.DocumentReference;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import lombok.AllArgsConstructor;
@@ -34,4 +35,8 @@ public class Avis {
 	
 	@Field("student")
 	private Stagiaire stagiaire;
+	
+	@DocumentReference
+	@Field("trainer_id")
+	private Formateur formateur;
 }
