@@ -39,21 +39,23 @@ public class EmployeController {
 		}
 		return ResponseEntity.ok(employList);
 	}
-	
 	@GetMapping("/{id}")
-	public ResponseEntity<?> searchEmployeById(@PathVariable("id") String idPath)
+	public ResponseEntity<?> getEmployeById(@PathVariable("id") String idEmp)
 	{
 		try
 		{
-			int id=Integer.parseInt(idPath);
+			int id=Integer.parseInt(idEmp);
 			Employe emp=employService.chargerUnEmployeParId(id);
 			return ResponseEntity.ok(emp);
 		}
 		catch (NumberFormatException e) {
-			return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body("Votre identifiant n'est pas un entier.");
+			return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body("votre identifant n'est pas entier");
 		}
 		catch (RuntimeException e) {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
 		}
+		
 	}
+	
+	
 }
