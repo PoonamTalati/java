@@ -10,6 +10,9 @@ public interface EmployeService {
 
 	public void add(Employe employee);
 	public List<Employe> getAll();
-	
+	Employe chargerUnEmployeParId(int id);
+
 	public void addEmployee(Employe emp, Adresse address);
+	
+
 }

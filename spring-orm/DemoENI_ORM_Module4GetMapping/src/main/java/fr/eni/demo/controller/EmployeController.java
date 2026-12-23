@@ -3,8 +3,11 @@ package fr.eni.demo.controller;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -35,5 +38,22 @@ public class EmployeController {
 			return ResponseEntity.noContent().build();
 		}
 		return ResponseEntity.ok(employList);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<?> searchEmployeById(@PathVariable("id") String idPath)
+	{
+		try
+		{
+			int id=Integer.parseInt(idPath);
+			Employe emp=employService.chargerUnEmployeParId(id);
+			return ResponseEntity.ok(emp);
+		}
+		catch (NumberFormatException e) {
+			return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body("Votre identifiant n'est pas un entier.");
+		}
+		catch (RuntimeException e) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+		}
 	}
 }

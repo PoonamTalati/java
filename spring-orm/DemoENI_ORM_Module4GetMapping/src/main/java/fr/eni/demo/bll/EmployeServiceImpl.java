@@ -1,19 +1,15 @@
 package fr.eni.demo.bll;
 
-import fr.eni.demo.dal.AddressRepository;
 import java.util.List;
-
-import javax.management.RuntimeErrorException;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import fr.eni.demo.bo.Adresse;
 import fr.eni.demo.bo.Employe;
-import fr.eni.demo.dal.EmployeDAO;
+import fr.eni.demo.dal.AddressRepository;
 import fr.eni.demo.dal.EmployeRepository;
-import fr.eni.demo.dal.EmpolyDAOImpl;
 import jakarta.transaction.Transactional;
-import lombok.AllArgsConstructor;
 
 
 @Service
@@ -84,5 +80,22 @@ public class EmployeServiceImpl implements EmployeService {
 		
 		addressRepository.save(address);
 	}
+	
+	@Override
+	public Employe chargerUnEmployeParId(int id) {
+		// Validation de l'identifiant
+		if (id <= 0) {
+			throw new RuntimeException("Identifiant n'existe pas");
+		}
+
+		final Optional<Employe> opt = employeRepository.findById(id);
+		if (opt.isPresent()) {
+			return opt.get();
+		}
+		// Identifiant correspond à aucun enregistrement en base
+		throw new RuntimeException("Aucun employé correspond");
+	}
+
+
 
 }
