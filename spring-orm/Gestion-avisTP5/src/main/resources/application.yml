@@ -1,0 +1,13 @@
+#Data Source
+spring:
+ mongodb:
+  uri: mongodb://sa:123456@localhost:27017/Gestion_Avis?authSource=admin
+#Log 
+logging: 
+  level: 
+   org: 
+     springframework: 
+        data:
+         mongodb: 
+          core: 
+            MongoTemplate: DEBUG
