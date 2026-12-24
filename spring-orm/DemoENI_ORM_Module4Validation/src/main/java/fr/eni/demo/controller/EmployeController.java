@@ -65,14 +65,14 @@ public class EmployeController {
 	@PostMapping
 	public ResponseEntity<?> addEmployee(@Valid @RequestBody Employe emp, BindingResult bindingresult)
 	{
-		if(bindingresult.hasErrors())
+		/*if(bindingresult.hasErrors())
 		{
 			Map<String, String> errors = new LinkedHashMap<>();
 	        for (FieldError error : bindingresult.getFieldErrors()) {
 	            errors.put(error.getField(), error.getDefaultMessage());
 	        }
 	        return ResponseEntity.badRequest().body(errors);
-		}
+		}*/
 		
 		try
 		{

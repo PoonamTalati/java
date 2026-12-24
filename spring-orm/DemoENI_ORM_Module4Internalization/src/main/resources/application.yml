@@ -1,0 +1,12 @@
+#Connection to DB 
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:14330;databasename=Demo_ENI;integratedSecurity=false;encrypt=false;trustServerCertificate=false
+    username: sa
+    password: 123456	
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  messages:
+    encoding: UTF-8 
