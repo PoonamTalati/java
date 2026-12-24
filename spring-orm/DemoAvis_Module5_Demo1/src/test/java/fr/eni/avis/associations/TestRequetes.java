@@ -163,7 +163,8 @@ class TestRequetes {
 				.promotion("CDA12341")
 				.build();
 
-		List<Avis> listeAvis = avisRepository.findByStagiaire(stagiaire);
+		//List<Avis> listeAvis = avisRepository.findByStagiaire(stagiaire);
+		List<Avis> listeAvis = avisRepository.findByStagiaireImmatriculation(stagiaire.getImmatriculation());
 		assertThat(listeAvis).isNotNull();
 		assertThat(listeAvis).isNotEmpty();
 		assertThat(listeAvis.size()).isGreaterThan(1);

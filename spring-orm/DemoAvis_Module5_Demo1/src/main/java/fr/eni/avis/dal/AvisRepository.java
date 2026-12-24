@@ -19,7 +19,9 @@ public interface AvisRepository extends MongoRepository<Avis, String> {
 	List<Avis> findByNoteCoursGreaterThan(@Param("noteCours") int noteCours);
 	List<Avis> findByNoteCoursLessThan(@Param("noteCours") int noteCours);
 	
-	List<Avis> findByStagiaire(@Param("stagiaire") Stagiaire stagiaire);
+	//List<Avis> findByStagiaire(@Param("stagiaire") Stagiaire stagiaire);
+	List<Avis> findByStagiaireImmatriculation(@Param("immatriculation") String immatriculation);
+	
 	List<Avis> findByFormateur(@Param("formateur") Formateur formateur);
 	
 	List<Avis> findByCours(@Param("cours") Cours cours);
