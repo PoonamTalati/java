@@ -1,9 +1,13 @@
 package fr.eni.cave.controller;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import fr.eni.cave.bll.BouteilleService;
 import fr.eni.cave.bo.Bouteille;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
@@ -85,8 +90,15 @@ public class BouteilleController {
 	}
 	
 	@PostMapping
-	public ResponseEntity<?> addBottle(@RequestBody Bouteille bottle)
+	public ResponseEntity<?> addBottle(@Valid @RequestBody Bouteille bottle, BindingResult bindingResult)
 	{
+		if (bindingResult.hasErrors()) {
+		    Map<String, String> errors = new LinkedHashMap<>();
+		    bindingResult.getFieldErrors()
+		            .forEach(err -> errors.put(err.getField(), err.getDefaultMessage()));
+		    return ResponseEntity.badRequest().body(errors);
+		}
+		
 		if(bottle==null)
 		{
 			return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body("Bottle data is obligatory");
